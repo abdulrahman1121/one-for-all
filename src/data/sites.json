@@ -30,7 +30,7 @@
       "name": "Game Genie",
       "url": "https://gogamegenie.com/",
       "category": "kids-learning",
-      "shortDescription": "A playful learning adventure where kids practice math, reading and coding.",
+      "shortDescription": "A playful learning adventure where kids expand their vocabulary.",
       "icon": "https://gogamegenie.com/favicon.png"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Vitals",
       "url": "https://doctor-vitals-ghy3.vercel.app/",
       "category": "science-medicine",
-      "shortDescription": "Chemistry, biology and physics through medical-themed quizzes, built for future doctors.",
+      "shortDescription": "Chemistry, Biology and Physics through medical-themed quizzes, built for future doctors.",
       "icon": "https://doctor-vitals-ghy3.vercel.app/icon.svg"
     }
   ]
