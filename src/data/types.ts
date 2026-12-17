@@ -15,6 +15,7 @@ export interface Site {
   url: string // the external learning site (http or https)
   category: string // must match a Category.id
   shortDescription: string
+  icon?: string // optional http(s) URL of the site's own icon; tiles show a monogram only if it is missing or fails
 }
 
 export interface SiteData {

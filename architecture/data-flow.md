@@ -11,7 +11,7 @@ flowchart LR
   GHA["GitHub Actions workflow (built, verified)"] -->|publishes dist| PAGES["GitHub Pages (built, live)"]
   PAGES -->|serves app| BROWSER[Visitor's browser]
   BROWSER --> APP
-  APP -->|link opens new tab| EXT["External learning sites"]
+  APP -->|link opens new tab; icons loaded directly| EXT["External learning sites"]
 ```
 
 The only data source is `sites.json`, shipped inside the build. There is no server and no database. The app never calls the external sites, it only links to them, so their outages cannot break this app.
@@ -66,6 +66,7 @@ erDiagram
     string url
     string category
     string shortDescription
+    string icon "optional"
   }
 ```
 
@@ -87,7 +88,8 @@ erDiagram
 | Category with no sites | Empty state message | planned |
 | localStorage blocked | Theme falls back to the system setting; toggle still works for the visit (tested in browser) | built |
 | Open Sans fails to load | System font stack is used, text stays visible (`font-display: swap`) | built |
-| Favicon missing or blocked | Tile shows the monogram only | planned |
+| Icon missing, blocked or site down | `onError` drops the image, tile keeps its monogram (tested in browser) | built |
+| Bad `icon` value (`javascript:`, `data:`, not a URL) | Validator error, tests fail | built |
 | External site is down | Only that tab fails, this app is unaffected | built |
 
 ## 6. Deploy pipeline (built, verified live)
@@ -138,4 +140,4 @@ flowchart TD
   SECTION -->|sets --section-accent from category.accent| TILE["SiteTile: monogram, name, description"]
 ```
 
-All page data flows one way, from the validated `siteData` down into components. Nothing is fetched at runtime. Tiles are not interactive yet; the card route comes on a later branch. Favicons are planned.
+All page data flows one way, from the validated `siteData` down into components. Nothing is fetched at runtime. Tiles are not interactive yet; the card route comes on a later branch. Each tile may load the site's own icon directly from that site (built); see the failure table.

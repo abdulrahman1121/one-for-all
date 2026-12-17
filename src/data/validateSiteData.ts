@@ -35,6 +35,18 @@ export function validateSiteData(data: SiteData): string[] {
       errors.push(`${label}: url is not a valid URL`)
     }
 
+    // The icon is optional, but when present it ends up in an <img src>, so it gets the same check as url.
+    if (site.icon !== undefined) {
+      try {
+        const { protocol } = new URL(site.icon)
+        if (protocol !== 'https:' && protocol !== 'http:') {
+          errors.push(`${label}: icon must start with http or https`)
+        }
+      } catch {
+        errors.push(`${label}: icon is not a valid URL`)
+      }
+    }
+
     if (!categoryIds.has(site.category)) {
       errors.push(`${label}: unknown category "${site.category}"`)
     }

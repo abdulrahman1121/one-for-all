@@ -22,21 +22,24 @@
       "name": "SuperDriver",
       "url": "https://super-driver-seven.vercel.app/",
       "category": "life-skills",
-      "shortDescription": "Washington State driver's education in short lessons, with skill checks that explain every miss."
+      "shortDescription": "Washington State driver's education in short lessons, with skill checks that explain every miss.",
+      "icon": "https://super-driver-seven.vercel.app/icon.svg"
     },
     {
       "id": "game-genie",
       "name": "Game Genie",
       "url": "https://gogamegenie.com/",
       "category": "kids-learning",
-      "shortDescription": "A playful learning adventure where kids practice math, reading and coding."
+      "shortDescription": "A playful learning adventure where kids practice math, reading and coding.",
+      "icon": "https://gogamegenie.com/favicon.png"
     },
     {
       "id": "vitals",
       "name": "Vitals",
       "url": "https://doctor-vitals-ghy3.vercel.app/",
       "category": "science-medicine",
-      "shortDescription": "Chemistry, biology and physics through medical-themed quizzes, built for future doctors."
+      "shortDescription": "Chemistry, biology and physics through medical-themed quizzes, built for future doctors.",
+      "icon": "https://doctor-vitals-ghy3.vercel.app/icon.svg"
     }
   ]
 }
