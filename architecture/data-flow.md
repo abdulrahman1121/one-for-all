@@ -7,7 +7,7 @@ Status key: `built` exists in code, `planned` does not exist yet.
 ```mermaid
 flowchart LR
   JSON["sites.json (built)"] --> VAL["validateSiteData via sites.ts loader (built)"]
-  VAL --> APP["React app (scaffold built, UI planned)"]
+  VAL --> APP["React app (built)"]
   GHA["GitHub Actions workflow (built, verified)"] -->|publishes dist| PAGES["GitHub Pages (built, live)"]
   PAGES -->|serves app| BROWSER[Visitor's browser]
   BROWSER --> APP
@@ -16,7 +16,7 @@ flowchart LR
 
 The only data source is `sites.json`, shipped inside the build. There is no server and no database. The app never calls the external sites, it only links to them, so their outages cannot break this app.
 
-## 2. Open a site card (planned)
+## 2. Open a site card (built)
 
 ```mermaid
 sequenceDiagram
@@ -24,19 +24,20 @@ sequenceDiagram
   participant R as Router
   participant P as Page
   participant D as Card dialog
-  V->>P: click a site tile
-  P->>R: navigate to /s/khan-academy
-  R->>P: keep long page rendered
-  R->>D: open card for id khan-academy
+  V->>P: click a site tile (a router Link)
+  P->>R: navigate to /s/vitals
+  R->>P: keep long page rendered (Outlet)
+  R->>D: mount card for id vitals, showModal()
   V->>D: click Visit
   D-->>V: new tab opens the external site
-  V->>D: press Esc or close
-  D->>R: navigate back to /
+  V->>D: press Esc, close button or backdrop
+  D->>R: dialog "close" event, then closeTarget(location.key)
+  R->>P: key is a click inside the app: navigate(-1). Key is "default" (shared link): replace with /
 ```
 
-The card is a route, so Back closes it and the link can be shared. The page stays rendered underneath so scroll position is kept. Unknown id: page shows the list and a "site not found" message.
+The card is a route, so Back closes it and the link can be shared. The page stays rendered underneath so scroll position is kept (checked in browser: 420 before and after). Esc, the close button and a backdrop click all end in the dialog's `close` event, so one function leaves the route. A shared link has no earlier in-app page, so closing replaces the entry with `/` instead of going back out of the site (`closeTarget`, checked with a document marker in browser). Unknown id: full 404 page (section 3b).
 
-## 3. Refresh or shared link on GitHub Pages (planned)
+## 3. Refresh or shared link on GitHub Pages (built; `404.html` unproven on the live site until after merge)
 
 ```mermaid
 sequenceDiagram
@@ -48,7 +49,20 @@ sequenceDiagram
   B->>B: React boots, router reads URL, opens card
 ```
 
-Pages has no file at that path, so the build copies `index.html` to `404.html`. Users see the app. The HTTP status is 404, which only matters for search engines.
+Pages has no file at that path, so the deploy workflow copies `index.html` to `404.html` after the build (one `cp` line in `deploy.yml`, validator ok, proven in a Pages simulator in scratch). Users see the app. The HTTP status is 404, which only matters for search engines. `vite preview` falls back to `index.html` by itself, so it cannot test this.
+
+## 3b. Unknown address (built)
+
+```mermaid
+flowchart TD
+  URL[URL] --> M{Route match}
+  M -->|/| HOME[Page]
+  M -->|/s/known-id| CARD[Page + card]
+  M -->|/s/unknown-id| NF[404 page, no page behind]
+  M -->|anything else| NF
+```
+
+`/s/typo` matches the card route, but `HomePage` finds no site for the id and shows the 404 page instead. Tested by rendering each URL in `App.test.tsx`.
 
 ## 4. Data model (built)
 
@@ -78,10 +92,12 @@ erDiagram
 |---|---|---|
 | Bad data in `sites.json` | Validator lists every problem; loader throws at import and tests fail (built); CI blocking deploy is planned | built (validator, loader, tests), planned (CI) |
 | `javascript:` or invalid URL | Validator rejects it before the loader exports data, so no bad `href` is rendered | built |
-| Unknown `/s/:id` | List shows, "site not found" message | planned |
+| Unknown `/s/:id` or any other unknown path | Full 404 page with a link home (tests + browser) | built |
 | Test, lint or build fails in CI | Run stops, `deploy` never starts, old site stays live | built, verified |
 | Pages source not set to GitHub Actions | `deploy` job errors, nothing published (source is now set) | built, verified |
-| Refresh on a deep link | 404.html fallback boots the app | planned |
+| Refresh on a deep link | 404.html fallback boots the app | built; scratch-proven, live proof after merge |
+| Card opened by a shared link, then closed | Replaces the entry with `/`; never `navigate(-1)` out of the site | built |
+| Esc, close button, backdrop, Back button | All close the card; body scroll lock is released (browser-tested) | built |
 | Wrong base path | Blank page (assets 404); checked in `dist/index.html` | built |
 | Accent name not in the allowed list | Validator error, tests fail | built |
 | A design color drops below AA contrast | `tokens.test.ts` fails the build | built |
@@ -132,12 +148,14 @@ The inline script runs before the first paint, so dark-mode visitors never see a
 
 ```mermaid
 flowchart TD
-  DATA["siteData (sites.ts, validated)"] --> APP[App]
-  THEME["useTheme"] --> APP
-  APP --> HEADER["Header: category links + ThemeToggle"]
-  APP --> HERO[Hero]
-  APP --> SECTION["CategorySection per category"]
-  SECTION -->|sets --section-accent from category.accent| TILE["SiteTile: monogram, name, description"]
+  DATA["siteData (sites.ts, validated)"] --> HOME[HomePage]
+  THEME["useTheme"] --> APP[App routes]
+  APP --> HOME
+  HOME --> OUTLET["Outlet: SiteCardRoute, SiteCard dialog"]
+  HOME --> HEADER["Header: category links + ThemeToggle"]
+  HOME --> HERO[Hero]
+  HOME --> SECTION["CategorySection per category"]
+  SECTION -->|sets --section-accent from category.accent| TILE["SiteTile (Link): monogram, name, description"]
 ```
 
-All page data flows one way, from the validated `siteData` down into components. Nothing is fetched at runtime. Tiles are not interactive yet; the card route comes on a later branch. Each tile may load the site's own icon directly from that site (built); see the failure table.
+All page data flows one way, from the validated `siteData` down into components. Nothing is fetched at runtime. Tiles are router links to `/s/:id`. Each tile may load the site's own icon directly from that site (built); see the failure table.
