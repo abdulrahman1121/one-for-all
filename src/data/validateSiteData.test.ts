@@ -4,7 +4,7 @@ import type { SiteData } from './types'
 import { validateSiteData } from './validateSiteData'
 
 const valid: SiteData = {
-  categories: [{ id: 'science', name: 'Science' }],
+  categories: [{ id: 'science', name: 'Science', accent: 'blue' }],
   sites: [
     {
       id: 'vitals',
@@ -45,6 +45,22 @@ describe('validateSiteData', () => {
 
   it('rejects an unknown category', () => {
     expect(validateSiteData(withSite({ category: 'nope' }))).toHaveLength(1)
+  })
+
+  it('rejects an unknown accent', () => {
+    const bad: SiteData = { ...valid, categories: [{ id: 'science', name: 'Science', accent: 'neon' }] }
+    expect(validateSiteData(bad)).toHaveLength(1)
+  })
+
+  it('accepts a site with a valid icon url', () => {
+    expect(validateSiteData(withSite({ icon: 'https://example.com/icon.svg' }))).toEqual([])
+  })
+
+  it('rejects an icon that is not an http(s) url', () => {
+    expect(validateSiteData(withSite({ icon: 'javascript:alert(1)' }))).toHaveLength(1)
+    expect(validateSiteData(withSite({ icon: 'data:image/svg+xml,<svg/>' }))).toHaveLength(1)
+    expect(validateSiteData(withSite({ icon: 'not a url' }))).toHaveLength(1)
+    expect(validateSiteData(withSite({ icon: '' }))).toHaveLength(1)
   })
 
   it('rejects an empty name', () => {

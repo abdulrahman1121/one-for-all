@@ -1,4 +1,4 @@
-import type { SiteData } from './types'
+import { ACCENTS, type SiteData } from './types'
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
@@ -6,6 +6,12 @@ export function validateSiteData(data: SiteData): string[] {
   const errors: string[] = []
   const categoryIds = new Set(data.categories.map((c) => c.id))
   const seenIds = new Set<string>()
+
+  for (const [i, category] of data.categories.entries()) {
+    if (!ACCENTS.includes(category.accent)) {
+      errors.push(`categories[${i}] (${category.id}): unknown accent "${category.accent}"`)
+    }
+  }
 
   for (const [i, site] of data.sites.entries()) {
     const label = `sites[${i}] (${site.id || 'no id'})`
@@ -27,6 +33,18 @@ export function validateSiteData(data: SiteData): string[] {
       }
     } catch {
       errors.push(`${label}: url is not a valid URL`)
+    }
+
+    // The icon is optional, but when present it ends up in an <img src>, so it gets the same check as url.
+    if (site.icon !== undefined) {
+      try {
+        const { protocol } = new URL(site.icon)
+        if (protocol !== 'https:' && protocol !== 'http:') {
+          errors.push(`${label}: icon must start with http or https`)
+        }
+      } catch {
+        errors.push(`${label}: icon is not a valid URL`)
+      }
     }
 
     if (!categoryIds.has(site.category)) {

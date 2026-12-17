@@ -1,0 +1,21 @@
+.content {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: calc(var(--section-y) / 2) var(--gutter);
+}
+
+/* Hidden until a keyboard user tabs to it, so they can jump past the header. */
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 20;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.skip:focus {
+  top: 8px;
+}
