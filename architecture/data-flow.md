@@ -8,7 +8,7 @@ Status key: `built` exists in code, `planned` does not exist yet.
 flowchart LR
   JSON["sites.json (built)"] --> VAL["validateSiteData via sites.ts loader (built)"]
   VAL --> APP["React app (scaffold built, UI planned)"]
-  GHA["GitHub Actions build (planned)"] -->|publishes dist| PAGES["GitHub Pages (planned)"]
+  GHA["GitHub Actions workflow (built, not yet run)"] -->|publishes dist| PAGES["GitHub Pages (source set, nothing published yet)"]
   PAGES -->|serves app| BROWSER[Visitor's browser]
   BROWSER --> APP
   APP -->|link opens new tab| EXT["External learning sites"]
@@ -77,7 +77,30 @@ erDiagram
 | Bad data in `sites.json` | Validator lists every problem; loader throws at import and tests fail (built); CI blocking deploy is planned | built (validator, loader, tests), planned (CI) |
 | `javascript:` or invalid URL | Validator rejects it before the loader exports data, so no bad `href` is rendered | built |
 | Unknown `/s/:id` | List shows, "site not found" message | planned |
+| Test, lint or build fails in CI | Run stops, `deploy` never starts, old site stays live | built, not yet run |
+| Pages source not set to GitHub Actions | `deploy` job errors, nothing published (source is now set) | built, not yet run |
 | Refresh on a deep link | 404.html fallback boots the app | planned |
 | Wrong base path | Blank page (assets 404); checked in `dist/index.html` | built |
 | Category with no sites | Empty state message | planned |
 | External site is down | Only that tab fails, this app is unaffected | built |
+
+## 6. Deploy pipeline (built, not yet run)
+
+```mermaid
+sequenceDiagram
+  participant Dev as Developer
+  participant GH as GitHub
+  participant B as build job
+  participant D as deploy job
+  participant P as GitHub Pages
+  Dev->>GH: open PR
+  GH->>B: lint, test, build, upload artifact
+  B-->>GH: pass or fail shown on the PR
+  Dev->>GH: squash merge to main
+  GH->>B: same steps again
+  B->>D: artifact of dist/ (only if all steps passed)
+  D->>P: publish artifact
+  P-->>Dev: live at abdulrahman1121.github.io/one-for-all
+```
+
+The `build` job runs with read-only access on PRs and on main. Only the `deploy` job has `pages: write` and `id-token: write`, and it runs only for a push to `main` after `build` passes. A failed step stops the run, so the previous version stays live. Newer PR runs cancel older ones; main deploys queue.
