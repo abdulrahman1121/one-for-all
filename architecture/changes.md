@@ -1,5 +1,6 @@
 # Architecture changes
 
+- 2026-12-17 Page UI built (header, hero, sections, tiles, theme toggle); added page structure diagram
 - 2026-12-17 Added `Category.accent` to the data model; token contrast checked in tests
 - 2026-12-17 Added theme flow (inline bootstrap built, toggle planned); deploy pipeline verified live
 - 2026-12-17 Added `.github/workflows/deploy.yml`: PR checks, two jobs, deploy only from main (not yet run on GitHub)

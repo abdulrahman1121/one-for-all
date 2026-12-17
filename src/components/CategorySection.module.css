@@ -1,0 +1,21 @@
+.section {
+  padding: calc(var(--section-y) / 2) 0;
+}
+
+.title {
+  margin: 0 0 24px;
+  padding-left: 14px;
+  border-left: 6px solid var(--section-accent);
+  font-size: clamp(24px, 2.6vw, 32px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+
+.empty {
+  margin: 0;
+  color: var(--text-muted);
+}

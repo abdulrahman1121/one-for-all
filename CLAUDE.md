@@ -20,11 +20,12 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 - On `feat/design-system`: `tokens.css`, `global.css`, self-hosted Open Sans (latin 400/600), inline theme bootstrap in `index.html` (tested), `<noscript>` message
 - `src/theme/contrast.ts` (WCAG ratio) and `src/theme/themeStorage.ts` (safe localStorage) with tests; `Category.accent` added to types, validator, `sites.json`
 - `src/styles/tokens.test.ts` fails the build if any token pair drops below AA (4.5:1, or 3:1 for the large hero highlight). 61 tests pass.
-- Not yet built: `useTheme` hook + toggle, header, hero, category sections, tiles, favicon, accent wiring in UI
+- UI built: `useTheme` + `ThemeToggle`, sticky `Header` (category links scroll sideways on mobile), static-gradient `Hero`, `CategorySection` (accent bar, empty state), `SiteTile` (monogram only), skip link. Checked in browser: both themes, 375px width, toggle saves, blocked storage does not crash, anchor jumps clear the header. 73 tests pass.
+- Not yet built: favicon on tiles, tile click/card (card-route branch), footer
 
 ## Next steps
-1. `useTheme` hook + toggle (uses `themeStorage.ts`), sticky header, hero, category sections, tiles (monogram + favicon, hidden if it fails to load)
-2. Hero copy draft: "Learning sites, all in one place." (last phrase mint) / "A hand-picked collection of sites for learning math, driving, science and more. Open a card for a quick look, then visit in a new tab." / "Browse the sites ↓" (user may edit)
+1. Favicon on tiles: the 3 sites return 404 for `/favicon.ico` (they declare icons in HTML: `/icon.svg`, `/favicon.png`), so awaiting user choice: optional `icon` URL field (hotlink) vs copy into repo
+2. Hero copy (built as drafted, user may edit): "Learning sites, all in one place." (last phrase mint) / "A hand-picked collection of sites for learning math, driving, science and more. Open a card for a quick look, then visit in a new tab." / "Browse the sites ↓" (user may edit)
 3. Open favicon source question (direct `/favicon.ico`, third-party service, or optional `icon` field)
 4. `feat/card-route` after this branch; it must add the `404.html` copy of `index.html` (deep links on Pages) and a `basename` of `/one-for-all`
 
@@ -60,3 +61,4 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 - 2026-12-17 User typed `deploy.yml` (both todos) and switched Pages source to GitHub Actions
 - 2026-12-17 PR #1 merged, site live; started `feat/design-system`: tokens, font, theme bootstrap built; 3 todos proven in scratch
 - 2026-12-17 User asked Claude to take over the 3 todos (contrast, themeStorage, accent); applied tested versions, 22 tests passed. Added token contrast test (Vitest blanks `.css` imports, so it reads the file with `fs`).
+- 2026-12-17 Built monogram helper, theme toggle, header, hero, sections, tiles; verified in browser (desktop, mobile, light, dark)

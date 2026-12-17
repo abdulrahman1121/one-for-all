@@ -1,30 +1,30 @@
+import CategorySection from './components/CategorySection'
+import Header from './components/Header'
+import Hero from './components/Hero'
 import { siteData } from './data/sites'
+import { useTheme } from './theme/useTheme'
+import styles from './App.module.css'
 
-// Plain unstyled list to prove the data flows into React.
-// The real page (hero, tiles, card route) arrives on later branches.
 export default function App() {
+  const { theme, toggle } = useTheme()
   return (
-    <main>
-      <h1>One for All</h1>
-      {siteData.categories.map((category) => {
-        const sites = siteData.sites.filter((s) => s.category === category.id)
-        return (
-          <section key={category.id}>
-            <h2>{category.name}</h2>
-            {sites.length === 0 ? (
-              <p>No sites in this category yet.</p>
-            ) : (
-              <ul>
-                {sites.map((site) => (
-                  <li key={site.id}>
-                    <strong>{site.name}</strong>: {site.shortDescription}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        )
-      })}
-    </main>
+    <>
+      <a className={styles.skip} href="#categories">
+        Skip to the sites
+      </a>
+      <Header categories={siteData.categories} theme={theme} onToggleTheme={toggle} />
+      <main>
+        <Hero />
+        <div className={styles.content} id="categories">
+          {siteData.categories.map((category) => (
+            <CategorySection
+              key={category.id}
+              category={category}
+              sites={siteData.sites.filter((site) => site.category === category.id)}
+            />
+          ))}
+        </div>
+      </main>
+    </>
   )
 }

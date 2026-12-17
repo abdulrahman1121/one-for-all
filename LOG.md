@@ -1,17 +1,16 @@
 # Build log
 
 ## Planned
-- [ ] Sticky header, hero, category sections
-- [ ] Tiles with monogram and favicon
-- [ ] Theme toggle
+- [ ] Favicon on tiles
 - [ ] Card as a route with native dialog
 - [ ] 404.html trick for refresh and shared links
 - [ ] Add more sites
 
 ## In progress
-- `feat/design-system`: tokens, font, contrast, theme storage, accent done; next toggle, header, hero, tiles
+- `feat/design-system`: tokens, font, contrast, theme storage, accent done; UI built, favicon next
 
 ## Changelog
+- 2026-12-17 Theme toggle, sticky header, hero, category sections, monogram tiles
 - 2026-12-17 Contrast helper, safe theme storage, category accent (Claude took over my todos this time), token contrast test
 - 2026-12-17 Site is live on GitHub Pages
 - 2026-12-17 Added design tokens, self-hosted Open Sans, theme bootstrap
@@ -25,7 +24,7 @@
 - Card is a route so links are shareable
 - Deploy: PR checks, two jobs, version tags, cancel only PR runs
 - Design: static hero, sticky bar, self-hosted font, monogram + favicon, light/dark toggle, accent per category
-- Open: where favicons come from
+- Open: favicon source. The 3 sites return 404 for /favicon.ico, so the plain option shows only monograms
 
 ## Reflections
 - TS catches a missing JSON field but not a `javascript:` URL, so I need a validator

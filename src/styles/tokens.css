@@ -24,6 +24,9 @@
   --hero-to: #0b4a97;
   --hero-text: #ffffff;
   --hero-highlight: #6cc49a;
+  --hero-muted: #d6e9f8;
+  --hero-button-bg: #ffffff;
+  --hero-button-text: #00194d;
 
   /* Category accents. --on-accent is the text color placed on a filled accent. */
   --accent-blue: #0571b8;

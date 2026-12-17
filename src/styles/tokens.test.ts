@@ -41,6 +41,9 @@ const pairs: [string, string, number][] = [
   ['on-accent', 'accent-spark', 4.5],
   ['hero-text', 'hero-from', 4.5],
   ['hero-text', 'hero-to', 4.5],
+  ['hero-muted', 'hero-from', 4.5],
+  ['hero-muted', 'hero-to', 4.5],
+  ['hero-button-text', 'hero-button-bg', 4.5],
   ['hero-highlight', 'hero-from', 3], // headline highlight is large text
   ['hero-highlight', 'hero-to', 3],
 ]

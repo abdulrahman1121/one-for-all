@@ -85,7 +85,7 @@ erDiagram
 | Accent name not in the allowed list | Validator error, tests fail | built |
 | A design color drops below AA contrast | `tokens.test.ts` fails the build | built |
 | Category with no sites | Empty state message | planned |
-| localStorage blocked | Theme falls back to the system setting; toggle still works for the visit | built (bootstrap), planned (toggle) |
+| localStorage blocked | Theme falls back to the system setting; toggle still works for the visit (tested in browser) | built |
 | Open Sans fails to load | System font stack is used, text stays visible (`font-display: swap`) | built |
 | Favicon missing or blocked | Tile shows the monogram only | planned |
 | External site is down | Only that tab fails, this app is unaffected | built |
@@ -111,7 +111,7 @@ sequenceDiagram
 
 The `build` job runs with read-only access on PRs and on main. Only the `deploy` job has `pages: write` and `id-token: write`, and it runs only for a push to `main` after `build` passes. A failed step stops the run, so the previous version stays live. Newer PR runs cancel older ones; main deploys queue.
 
-## 7. Theme (bootstrap built, toggle planned)
+## 7. Theme (built)
 
 ```mermaid
 flowchart TD
@@ -120,8 +120,22 @@ flowchart TD
   BOOT -->|if empty or blocked| SYS["System setting (prefers-color-scheme)"]
   BOOT -->|sets| ATTR["html data-theme (built)"]
   ATTR --> CSS["tokens.css picks light or dark values (built)"]
-  TOGGLE["Toggle button (planned)"] -->|flips| ATTR
+  TOGGLE["Toggle button + useTheme (built)"] -->|flips| ATTR
   TOGGLE -->|saves, ignores errors| LS
 ```
 
-The inline script runs before the first paint, so dark-mode visitors never see a white flash. It repeats the rule the React code will use (saved choice first, then the system setting); the React side will live in `src/theme` and be unit tested. If storage is blocked, the visit still works, the choice just is not remembered.
+The inline script runs before the first paint, so dark-mode visitors never see a white flash. It repeats the rule the React code will use (saved choice first, then the system setting); the React side is `src/theme` (`themeStorage.ts` unit tested, `useTheme.ts` wraps it). If storage is blocked, the visit still works, the choice just is not remembered.
+
+## 8. Page structure (built)
+
+```mermaid
+flowchart TD
+  DATA["siteData (sites.ts, validated)"] --> APP[App]
+  THEME["useTheme"] --> APP
+  APP --> HEADER["Header: category links + ThemeToggle"]
+  APP --> HERO[Hero]
+  APP --> SECTION["CategorySection per category"]
+  SECTION -->|sets --section-accent from category.accent| TILE["SiteTile: monogram, name, description"]
+```
+
+All page data flows one way, from the validated `siteData` down into components. Nothing is fetched at runtime. Tiles are not interactive yet; the card route comes on a later branch. Favicons are planned.

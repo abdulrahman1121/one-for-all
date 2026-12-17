@@ -1,0 +1,55 @@
+.hero {
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  color: var(--hero-text);
+}
+
+.inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(56px, 9vw, 112px) var(--gutter);
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: var(--hero-muted);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 16ch;
+  margin: 0 0 20px;
+  font-size: clamp(36px, 5.5vw, 60px);
+}
+
+.highlight {
+  display: inline-block; /* wraps as one unit, never splitting the phrase */
+  color: var(--hero-highlight);
+}
+
+.subtitle {
+  max-width: 56ch;
+  margin: 0 0 32px;
+  color: var(--hero-muted);
+  font-size: 18px;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  background: var(--hero-button-bg);
+  color: var(--hero-button-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  filter: brightness(0.94);
+}
+
+.button:focus-visible {
+  outline-color: var(--hero-text);
+}
