@@ -6,7 +6,7 @@ Status key: `built` exists in code, `planned` does not exist yet.
 
 ```mermaid
 flowchart LR
-  JSON["sites.json (built)"] --> VAL["validateSiteData (built, not yet called by the app)"]
+  JSON["sites.json (built)"] --> VAL["validateSiteData via sites.ts loader (built)"]
   VAL --> APP["React app (scaffold built, UI planned)"]
   GHA["GitHub Actions build (planned)"] -->|publishes dist| PAGES["GitHub Pages (planned)"]
   PAGES -->|serves app| BROWSER[Visitor's browser]
@@ -74,8 +74,8 @@ erDiagram
 
 | What fails | What happens | Status |
 |---|---|---|
-| Bad data in `sites.json` | Validator lists every problem and a test fails (built); loader throwing and CI blocking deploy are planned | built (tests), planned (loader, CI) |
-| `javascript:` or invalid URL | Validator rejects it (tested); the app must call it before rendering `href` | built (validator), planned (loader) |
+| Bad data in `sites.json` | Validator lists every problem; loader throws at import and tests fail (built); CI blocking deploy is planned | built (validator, loader, tests), planned (CI) |
+| `javascript:` or invalid URL | Validator rejects it before the loader exports data, so no bad `href` is rendered | built |
 | Unknown `/s/:id` | List shows, "site not found" message | planned |
 | Refresh on a deep link | 404.html fallback boots the app | planned |
 | Wrong base path | Blank page (assets 404); checked in `dist/index.html` | built |

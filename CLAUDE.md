@@ -16,11 +16,10 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 - Scaffold builds and lints; base path `/one-for-all/` verified in `dist/index.html`
 - `types.ts` and `sites.json` (3 sites, 3 draft categories) done
 - `validateSiteData.ts` + 7 tests done (typed by user, reviewed, tests/tsc/lint/build pass)
-- UI is a placeholder `App.tsx`
+- `src/data/sites.ts` loader validates at import and throws on bad data; `App.tsx` shows an unstyled list grouped by category (checked in browser)
 
 ## Next steps
-1. `src/data/sites.ts` loader (throws if validation fails) and a plain list in `App.tsx`
-2. Push `main`, open PR for this branch (squash merge)
+1. Push `main`, open PR for this branch (squash merge)
 3. `feat/design-system`, `feat/card-route`, `ci/deploy-pages`
 
 ## Decisions log
@@ -35,4 +34,5 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 
 ## Progress log
 - 2026-12-16 Scaffolded Vite React TS, vitest, data types and JSON
+- 2026-12-16 Added `sites.ts` loader, plain list in `App.tsx`, loader test
 - 2026-12-16 User typed todos: `validateSiteData.ts` and its tests (matched tested code)
