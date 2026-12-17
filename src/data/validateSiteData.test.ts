@@ -4,7 +4,7 @@ import type { SiteData } from './types'
 import { validateSiteData } from './validateSiteData'
 
 const valid: SiteData = {
-  categories: [{ id: 'science', name: 'Science' }],
+  categories: [{ id: 'science', name: 'Science', accent: 'blue' }],
   sites: [
     {
       id: 'vitals',
@@ -45,6 +45,11 @@ describe('validateSiteData', () => {
 
   it('rejects an unknown category', () => {
     expect(validateSiteData(withSite({ category: 'nope' }))).toHaveLength(1)
+  })
+
+  it('rejects an unknown accent', () => {
+    const bad: SiteData = { ...valid, categories: [{ id: 'science', name: 'Science', accent: 'neon' }] }
+    expect(validateSiteData(bad)).toHaveLength(1)
   })
 
   it('rejects an empty name', () => {

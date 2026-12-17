@@ -1,8 +1,20 @@
 {
   "categories": [
-    { "id": "life-skills", "name": "Life skills" },
-    { "id": "kids-learning", "name": "Kids and early learning" },
-    { "id": "science-medicine", "name": "Science and medicine" }
+    {
+      "id": "life-skills",
+      "name": "Life skills",
+      "accent": "blue"
+    },
+    {
+      "id": "kids-learning",
+      "name": "Kids and early learning",
+      "accent": "spark"
+    },
+    {
+      "id": "science-medicine",
+      "name": "Science and medicine",
+      "accent": "mint"
+    }
   ],
   "sites": [
     {

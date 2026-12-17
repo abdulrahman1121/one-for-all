@@ -1,4 +1,4 @@
-import type { SiteData } from './types'
+import { ACCENTS, type SiteData } from './types'
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
@@ -6,6 +6,12 @@ export function validateSiteData(data: SiteData): string[] {
   const errors: string[] = []
   const categoryIds = new Set(data.categories.map((c) => c.id))
   const seenIds = new Set<string>()
+
+  for (const [i, category] of data.categories.entries()) {
+    if (!ACCENTS.includes(category.accent)) {
+      errors.push(`categories[${i}] (${category.id}): unknown accent "${category.accent}"`)
+    }
+  }
 
   for (const [i, site] of data.sites.entries()) {
     const label = `sites[${i}] (${site.id || 'no id'})`
