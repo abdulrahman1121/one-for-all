@@ -1,0 +1,24 @@
+# Build log
+
+## Planned
+- [ ] Site loader that fails loudly on bad data
+- [ ] Design tokens and hero
+- [ ] Category sections and site tiles
+- [ ] Card as a route with native dialog
+- [ ] 404.html trick for refresh and shared links
+- [ ] GitHub Actions deploy to Pages
+- [ ] Add more sites
+
+## In progress
+- `chore/scaffold-app`: scaffold, data types, JSON, validator (my todos)
+
+## Changelog
+- 2026-12-16 Scaffolded Vite + React + TS with base path `/one-for-all/`
+- 2026-12-16 Added 3 sites: SuperDriver, Game Genie, Vitals
+
+## Decisions and open questions
+- Card is a route so links are shareable
+- Open: final category names (drafts so far)
+
+## Reflections
+- TS catches a missing JSON field but not a `javascript:` URL, so I need a validator
