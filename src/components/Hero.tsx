@@ -1,19 +1,19 @@
 import styles from './Hero.module.css'
 
+// The hero text is fixed copy, not generated from the data, so edit the words here.
 export default function Hero() {
   return (
     <section className={styles.hero} id="top">
       <div className={styles.inner}>
-        <p className={styles.eyebrow}>A hand-picked learning hub</p>
+        <p className={styles.eyebrow}>Welcome</p>
         <h1 className={styles.title}>
-          Learning sites, <span className={styles.highlight}>all in one place.</span>
+          Pick a place. <span className={styles.highlight}>Start learning.</span>
         </h1>
         <p className={styles.subtitle}>
-          A hand-picked collection of sites for learning math, driving, science and more. Open a
-          card for a quick look, then visit in a new tab.
+          Friendly, hand-picked sites for math, reading, driving and science.
         </p>
         <a className={styles.button} href="#categories">
-          Browse the sites ↓
+          Let&rsquo;s go ↓
         </a>
       </div>
     </section>

@@ -9,6 +9,8 @@
 - `feat/design-system`: tokens, font, contrast, theme storage, accent done; UI and icons built, PR next
 
 ## Changelog
+- 2026-12-17 Hero: Plus Jakarta Sans headings, new words (Claude chose the details, I picked the direction)
+- 2026-12-17 Design PR merged, site live
 - 2026-12-17 Site icons on tiles (optional `icon` URL, monogram fallback)
 - 2026-12-17 Theme toggle, sticky header, hero, category sections, monogram tiles
 - 2026-12-17 Contrast helper, safe theme storage, category accent (Claude took over my todos this time), token contrast test
@@ -32,3 +34,4 @@
 - The reference's blue is 4.49:1 on its own panel, just under accessibility AA, so I darkened mine
 - A PR merged with a merge commit is not a squash, check the button
 - Tested favicon paths before building: all 3 returned 404, which would have made the feature useless
+- Picking a font is also picking a tone: the friendly words I liked fit a rounded font better than a bold one

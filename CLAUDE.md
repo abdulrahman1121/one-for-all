@@ -10,7 +10,7 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 
 ## Repo
 - Remote: `origin` = github.com/abdulrahman1121/one-for-all. Site is live at abdulrahman1121.github.io/one-for-all (deployed by Actions).
-- Branch: `feat/design-system`. Merge each branch by PR with **Squash and merge** (PR #1 was merged with a merge commit by mistake). No `gh` CLI installed.
+- Branch: `feat/hero-typography`. Merge each branch by PR with **Squash and merge** (PRs #1 and #2 were both merged with a plain merge commit). No `gh` CLI installed.
 - Commits need user approval. One-line Conventional Commit subjects, no trailers.
 
 ## Current state
@@ -22,11 +22,12 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 - `src/styles/tokens.test.ts` fails the build if any token pair drops below AA (4.5:1, or 3:1 for the large hero highlight). 61 tests pass.
 - UI built: `useTheme` + `ThemeToggle`, sticky `Header` (category links scroll sideways on mobile), static-gradient `Hero`, `CategorySection` (accent bar, empty state), `SiteTile` (monogram, plus the site's own icon next to the name when `icon` is set and loads), skip link. Checked in browser: both themes, 375px width, toggle saves, blocked storage does not crash, anchor jumps clear the header. 73 tests pass.
 - `Site.icon` optional http(s) URL, hotlinked from the site (`referrerPolicy=no-referrer`, hidden on load error), validated. 75 tests pass.
+- Hero typography (branch `feat/hero-typography`): Plus Jakarta Sans 800 hero headline, 700 for all headings/brand/button, Open Sans for body; hero copy "Welcome / Pick a place. Start learning. / Friendly, hand-picked sites for math, reading, driving and science. / Let's go". Verified in browser (dark, light, 375px). Fonts are same-origin.
 - Not yet built: tile click/card (card-route branch), footer
 
 ## Next steps
-1. Open PR for `feat/design-system` (Squash and merge), confirm live deploy in light and dark
-2. Hero copy (built as drafted, user may edit): "Learning sites, all in one place." (last phrase mint) / "A hand-picked collection of sites for learning math, driving, science and more. Open a card for a quick look, then visit in a new tab." / "Browse the sites ↓" (user may edit)
+1. PR for `feat/hero-typography` (Squash and merge), confirm live deploy
+2. Hero copy is fixed text in `Hero.tsx` (user may edit); next, `feat/card-route`
 3. Open favicon source question (direct `/favicon.ico`, third-party service, or optional `icon` field)
 4. `feat/card-route` after this branch; it must add the `404.html` copy of `index.html` (deep links on Pages) and a `basename` of `/one-for-all`
 
@@ -53,6 +54,7 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 - 2026-12-17 Category names kept as drafted; hero text written by Claude, user may edit
 - 2026-12-17 Light blue accent darkened to `#0571b8`: reference `#0777be` is 4.49:1 on the panel, just under AA
 - 2026-12-17 Favicons: optional `icon` URL in `sites.json`, loaded from the site, monogram stays if missing. The 3 sites return 404 for `/favicon.ico`, so the icon URL is set by hand.
+- 2026-12-17 Hero: user chose direction B (bold geometric sans) and, when asked for details, said "you choose" and to take over the todo. Claude chose: words from the C draft, Plus Jakarta Sans for headings everywhere (800 hero, 700 elsewhere), Open Sans body, button radius unchanged (8px).
 
 ## Progress log
 - 2026-12-16 Scaffolded Vite React TS, vitest, data types and JSON
@@ -65,3 +67,4 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 - 2026-12-17 User asked Claude to take over the 3 todos (contrast, themeStorage, accent); applied tested versions, 22 tests passed. Added token contrast test (Vitest blanks `.css` imports, so it reads the file with `fs`).
 - 2026-12-17 Built monogram helper, theme toggle, header, hero, sections, tiles; verified in browser (desktop, mobile, light, dark)
 - 2026-12-17 Added optional `icon` (types, validator + tests, JSON, tile); verified in browser incl. a deliberately broken icon
+- 2026-12-17 PR #2 merged; started `feat/hero-typography`: Plus Jakarta Sans self-hosted, headings and hero restyled, hero copy changed; 75 tests pass

@@ -87,7 +87,7 @@ erDiagram
 | A design color drops below AA contrast | `tokens.test.ts` fails the build | built |
 | Category with no sites | Empty state message | planned |
 | localStorage blocked | Theme falls back to the system setting; toggle still works for the visit (tested in browser) | built |
-| Open Sans fails to load | System font stack is used, text stays visible (`font-display: swap`) | built |
+| Open Sans or Plus Jakarta Sans fails to load | Next font in the stack is used (Open Sans, then system), text stays visible (`font-display: swap`) | built |
 | Icon missing, blocked or site down | `onError` drops the image, tile keeps its monogram (tested in browser) | built |
 | Bad `icon` value (`javascript:`, `data:`, not a URL) | Validator error, tests fail | built |
 | External site is down | Only that tab fails, this app is unaffected | built |
