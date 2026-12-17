@@ -1,0 +1,72 @@
+.card {
+  width: min(440px, calc(100vw - 32px));
+  padding: 0; /* the body has the padding, so a click on the <dialog> itself is always the backdrop */
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow-card);
+}
+
+.card::backdrop {
+  background: #00194d99;
+}
+
+.body {
+  position: relative;
+  padding: 28px 28px 24px;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.title {
+  margin: 0 40px 8px 0;
+  font-size: 24px;
+}
+
+.description {
+  margin: 0 0 24px;
+  color: var(--text-muted);
+}
+
+.visit {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-blue);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.visit:hover {
+  filter: brightness(1.08);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,30 +1,38 @@
-import CategorySection from './components/CategorySection'
+import { Route, Routes } from 'react-router'
 import Header from './components/Header'
-import Hero from './components/Hero'
-import { siteData } from './data/sites'
+import HomePage from './components/HomePage'
+import NotFound from './components/NotFound'
+import SiteCardRoute from './components/SiteCardRoute'
+import type { Theme } from './theme/themeStorage'
 import { useTheme } from './theme/useTheme'
-import styles from './App.module.css'
+
+interface RoutesProps {
+  theme: Theme
+  onToggleTheme: () => void
+}
+
+// Only the route table, with the theme passed in, so tests can render it without a browser.
+export function AppRoutes({ theme, onToggleTheme }: RoutesProps) {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage theme={theme} onToggleTheme={onToggleTheme} />}>
+        <Route path="s/:id" element={<SiteCardRoute />} />
+      </Route>
+      {/* Any other path, such as /hello, gets the 404 page. */}
+      <Route
+        path="*"
+        element={
+          <>
+            <Header categories={[]} theme={theme} onToggleTheme={onToggleTheme} />
+            <NotFound />
+          </>
+        }
+      />
+    </Routes>
+  )
+}
 
 export default function App() {
   const { theme, toggle } = useTheme()
-  return (
-    <>
-      <a className={styles.skip} href="#categories">
-        Skip to the sites
-      </a>
-      <Header categories={siteData.categories} theme={theme} onToggleTheme={toggle} />
-      <main>
-        <Hero />
-        <div className={styles.content} id="categories">
-          {siteData.categories.map((category) => (
-            <CategorySection
-              key={category.id}
-              category={category}
-              sites={siteData.sites.filter((site) => site.category === category.id)}
-            />
-          ))}
-        </div>
-      </main>
-    </>
-  )
+  return <AppRoutes theme={theme} onToggleTheme={toggle} />
 }

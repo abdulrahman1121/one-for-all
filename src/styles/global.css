@@ -34,6 +34,11 @@ h3 {
   letter-spacing: -0.01em;
 }
 
+/* While the card dialog is open, the page behind it must not scroll. */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 a {
   color: var(--link);
 }
