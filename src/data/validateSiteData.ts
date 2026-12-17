@@ -1,0 +1,38 @@
+import type { SiteData } from './types'
+
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+
+export function validateSiteData(data: SiteData): string[] {
+  const errors: string[] = []
+  const categoryIds = new Set(data.categories.map((c) => c.id))
+  const seenIds = new Set<string>()
+
+  for (const [i, site] of data.sites.entries()) {
+    const label = `sites[${i}] (${site.id || 'no id'})`
+
+    for (const field of ['id', 'name', 'url', 'category', 'shortDescription'] as const) {
+      if (site[field].trim() === '') errors.push(`${label}: "${field}" is empty`)
+    }
+
+    if (!SLUG.test(site.id)) {
+      errors.push(`${label}: id must be a lowercase slug like "khan-academy"`)
+    }
+    if (seenIds.has(site.id)) errors.push(`${label}: duplicate id "${site.id}"`)
+    seenIds.add(site.id)
+
+    try {
+      const { protocol } = new URL(site.url)
+      if (protocol !== 'https:' && protocol !== 'http:') {
+        errors.push(`${label}: url must start with http or https`)
+      }
+    } catch {
+      errors.push(`${label}: url is not a valid URL`)
+    }
+
+    if (!categoryIds.has(site.category)) {
+      errors.push(`${label}: unknown category "${site.category}"`)
+    }
+  }
+
+  return errors
+}

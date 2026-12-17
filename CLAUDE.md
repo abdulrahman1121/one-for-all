@@ -15,13 +15,13 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 ## Current state
 - Scaffold builds and lints; base path `/one-for-all/` verified in `dist/index.html`
 - `types.ts` and `sites.json` (3 sites, 3 draft categories) done
+- `validateSiteData.ts` + 7 tests done (typed by user, reviewed, tests/tsc/lint/build pass)
 - UI is a placeholder `App.tsx`
 
 ## Next steps
-1. User types todos 1 and 2 (validator + tests), then I review
-2. `src/data/sites.ts` loader (throws if validation fails) and a plain list in `App.tsx`
-3. Root commit on main, push, then PR for this branch
-4. `feat/design-system`, `feat/card-route`, `ci/deploy-pages`
+1. `src/data/sites.ts` loader (throws if validation fails) and a plain list in `App.tsx`
+2. Push `main`, open PR for this branch (squash merge)
+3. `feat/design-system`, `feat/card-route`, `ci/deploy-pages`
 
 ## Decisions log
 - 2026-12-16 Vite + React: minimal setup, user sees every piece
@@ -34,4 +34,5 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 - 2026-12-16 Repo name `one-for-all`, so Vite `base` is `/one-for-all/`
 
 ## Progress log
-- 2026-12-16 Scaffolded Vite React TS, vitest, data types and JSON. Validator and its tests are the user's todos (not yet typed).
+- 2026-12-16 Scaffolded Vite React TS, vitest, data types and JSON
+- 2026-12-16 User typed todos: `validateSiteData.ts` and its tests (matched tested code)

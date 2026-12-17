@@ -1,7 +1,7 @@
 # Build log
 
 ## Planned
-- [ ] Site loader that fails loudly on bad data
+- [ ] Site loader that fails loudly on bad data (validator done)
 - [ ] Design tokens and hero
 - [ ] Category sections and site tiles
 - [ ] Card as a route with native dialog
@@ -10,9 +10,10 @@
 - [ ] Add more sites
 
 ## In progress
-- `chore/scaffold-app`: scaffold, data types, JSON, validator (my todos)
+- `chore/scaffold-app`: loader, then PR
 
 ## Changelog
+- 2026-12-16 Typed the validator and its 7 tests myself
 - 2026-12-16 Scaffolded Vite + React + TS with base path `/one-for-all/`
 - 2026-12-16 Added 3 sites: SuperDriver, Game Genie, Vitals
 
