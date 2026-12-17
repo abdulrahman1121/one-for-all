@@ -5,10 +5,10 @@
 - [ ] Add more sites
 
 ## In progress
-- `feat/card-route`: router, card dialog, 404 page, link tiles built; Claude took over my 2 todos (workflow line, `closeTarget`)
+- `docs/card-route-live`: recording the live check
 
 ## Changelog
-- 2026-12-17 Card route: tiles open a dialog card at /s/:id, unknown addresses get a 404 page (in progress)
+- 2026-12-17 Card route live: tiles open a dialog card at /s/:id, refresh works, unknown addresses get a 404 page
 - 2026-12-17 Hero PR merged, live
 - 2026-12-17 Hero: Plus Jakarta Sans headings, new words (Claude chose the details, I picked the direction)
 - 2026-12-17 Design PR merged, site live

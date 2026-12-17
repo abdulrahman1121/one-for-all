@@ -10,7 +10,7 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 
 ## Repo
 - Remote: `origin` = github.com/abdulrahman1121/one-for-all. Site is live at abdulrahman1121.github.io/one-for-all (deployed by Actions).
-- Branch: `feat/card-route`. Merge each branch by PR with **Squash and merge** (PRs #1 and #2 were both merged with a plain merge commit). No `gh` CLI installed.
+- Branch: `docs/card-route-live`. Merge each branch by PR with **Squash and merge** (PRs #1 to #4 were all merged with a plain merge commit). No `gh` CLI installed.
 - Commits need user approval. One-line Conventional Commit subjects, no trailers.
 
 ## Current state
@@ -24,13 +24,12 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 - `Site.icon` optional http(s) URL, hotlinked from the site (`referrerPolicy=no-referrer`, hidden on load error), validated. 75 tests pass.
 - Hero typography (branch `feat/hero-typography`): Plus Jakarta Sans 800 hero headline, 700 for all headings/brand/button, Open Sans for body; hero copy "Welcome / Pick a place. Start learning. / Friendly, hand-picked sites for math, reading, driving and science. / Let's go". Verified in browser (dark, light, 375px). Fonts are same-origin.
 - Card route (branch `feat/card-route`): React Router declarative, `HomePage` + `<Outlet/>` + `SiteCardRoute`/`SiteCard` (native `<dialog>`), `NotFound` (unknown path or id), tiles are `Link`s, `basename` from `BASE_URL`. Browser-tested (click, Esc, backdrop, Back, shared link, 404, mobile, StrictMode). 87 tests pass in scratch.
-- `closeTarget.ts` + test and the `cp dist/index.html dist/404.html` workflow step added by Claude (user asked to take over both todos); 87 tests pass, tsc, lint, build clean, workflow validator ok. `404.html` still unproven on the live site.
+- `closeTarget.ts` + test and the `cp dist/index.html dist/404.html` workflow step added by Claude (user asked to take over both todos); 87 tests pass, tsc, lint, build clean, workflow validator ok. `404.html` verified live after PR #4 (deep link, refresh, close, unknown id).
 - Not yet built: footer
 
 ## Next steps
-1. Commits, PR (Squash and merge)
-2. After merge: open a card link on the live site, hard refresh it (proves the 404.html step)
-3. Later: footer, more sites, home layout redesign
+1. Merge this docs branch (Squash and merge)
+2. Later: footer, more sites, home layout redesign
 
 ## Decisions log
 - 2026-12-16 Vite + React: minimal setup, user sees every piece
@@ -71,3 +70,4 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 - 2026-12-17 Added optional `icon` (types, validator + tests, JSON, tile); verified in browser incl. a deliberately broken icon
 - 2026-12-17 PR #2 merged; started `feat/hero-typography`: Plus Jakarta Sans self-hosted, headings and hero restyled, hero copy changed; 75 tests pass
 - 2026-12-17 Started `feat/card-route`: router, card, 404 page, link tiles built and tested in a scratch copy; user then asked Claude to take over both todos; applied tested versions, all checks pass
+- 2026-12-17 PR #4 merged, deploy green; live checks passed: /s/vitals opens card (also after refresh), close stays on site, /s/typo shows 404 page

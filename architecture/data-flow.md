@@ -37,7 +37,7 @@ sequenceDiagram
 
 The card is a route, so Back closes it and the link can be shared. The page stays rendered underneath so scroll position is kept (checked in browser: 420 before and after). Esc, the close button and a backdrop click all end in the dialog's `close` event, so one function leaves the route. A shared link has no earlier in-app page, so closing replaces the entry with `/` instead of going back out of the site (`closeTarget`, checked with a document marker in browser). Unknown id: full 404 page (section 3b).
 
-## 3. Refresh or shared link on GitHub Pages (built; `404.html` unproven on the live site until after merge)
+## 3. Refresh or shared link on GitHub Pages (built, verified live)
 
 ```mermaid
 sequenceDiagram
@@ -95,7 +95,7 @@ erDiagram
 | Unknown `/s/:id` or any other unknown path | Full 404 page with a link home (tests + browser) | built |
 | Test, lint or build fails in CI | Run stops, `deploy` never starts, old site stays live | built, verified |
 | Pages source not set to GitHub Actions | `deploy` job errors, nothing published (source is now set) | built, verified |
-| Refresh on a deep link | 404.html fallback boots the app | built; scratch-proven, live proof after merge |
+| Refresh on a deep link | 404.html fallback boots the app | built, verified live |
 | Card opened by a shared link, then closed | Replaces the entry with `/`; never `navigate(-1)` out of the site | built |
 | Esc, close button, backdrop, Back button | All close the card; body scroll lock is released (browser-tested) | built |
 | Wrong base path | Blank page (assets 404); checked in `dist/index.html` | built |
