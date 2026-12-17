@@ -21,7 +21,10 @@
 .title {
   max-width: 16ch;
   margin: 0 0 20px;
-  font-size: clamp(36px, 5.5vw, 60px);
+  font-size: clamp(38px, 6vw, 64px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
 .highlight {
@@ -42,7 +45,8 @@
   border-radius: var(--radius-sm);
   background: var(--hero-button-bg);
   color: var(--hero-button-text);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 700;
   text-decoration: none;
 }
 
