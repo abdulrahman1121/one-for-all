@@ -1,5 +1,6 @@
 # Architecture changes
 
+- 2026-12-17 Added self-hosted Plus Jakarta Sans (700, 800) for headings; still no third-party font requests
 - 2026-12-17 Added optional `Site.icon`; the browser now requests each listed site's icon directly (no referrer)
 - 2026-12-17 Page UI built (header, hero, sections, tiles, theme toggle); added page structure diagram
 - 2026-12-17 Added `Category.accent` to the data model; token contrast checked in tests

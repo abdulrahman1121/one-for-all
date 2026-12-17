@@ -20,7 +20,8 @@
 .brand {
   flex: none;
   color: var(--text);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 700;
   text-decoration: none;
 }
 
