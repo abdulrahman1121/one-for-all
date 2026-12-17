@@ -50,7 +50,7 @@ sequenceDiagram
 
 Pages has no file at that path, so the build copies `index.html` to `404.html`. Users see the app. The HTTP status is 404, which only matters for search engines.
 
-## 4. Data model (built: types only)
+## 4. Data model (built)
 
 ```mermaid
 erDiagram
@@ -58,6 +58,7 @@ erDiagram
   CATEGORY {
     string id
     string name
+    string accent
   }
   SITE {
     string id
@@ -68,7 +69,7 @@ erDiagram
   }
 ```
 
-`SITE.category` holds a `CATEGORY.id`. TypeScript checks the fields exist, `validateSiteData` (built) checks the values.
+`SITE.category` holds a `CATEGORY.id`. `CATEGORY.accent` names a CSS color variable (`blue`, `mint` or `spark`). TypeScript checks the fields exist, `validateSiteData` (built) checks the values.
 
 ## 5. Failure paths
 
@@ -81,6 +82,8 @@ erDiagram
 | Pages source not set to GitHub Actions | `deploy` job errors, nothing published (source is now set) | built, verified |
 | Refresh on a deep link | 404.html fallback boots the app | planned |
 | Wrong base path | Blank page (assets 404); checked in `dist/index.html` | built |
+| Accent name not in the allowed list | Validator error, tests fail | built |
+| A design color drops below AA contrast | `tokens.test.ts` fails the build | built |
 | Category with no sites | Empty state message | planned |
 | localStorage blocked | Theme falls back to the system setting; toggle still works for the visit | built (bootstrap), planned (toggle) |
 | Open Sans fails to load | System font stack is used, text stays visible (`font-display: swap`) | built |

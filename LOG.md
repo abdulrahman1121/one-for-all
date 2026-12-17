@@ -4,15 +4,15 @@
 - [ ] Sticky header, hero, category sections
 - [ ] Tiles with monogram and favicon
 - [ ] Theme toggle
-- [ ] Category accent colors
 - [ ] Card as a route with native dialog
 - [ ] 404.html trick for refresh and shared links
 - [ ] Add more sites
 
 ## In progress
-- `feat/design-system`: tokens and font done, typing 3 todos
+- `feat/design-system`: tokens, font, contrast, theme storage, accent done; next toggle, header, hero, tiles
 
 ## Changelog
+- 2026-12-17 Contrast helper, safe theme storage, category accent (Claude took over my todos this time), token contrast test
 - 2026-12-17 Site is live on GitHub Pages
 - 2026-12-17 Added design tokens, self-hosted Open Sans, theme bootstrap
 - 2026-12-17 Typed the deploy workflow and switched Pages source
