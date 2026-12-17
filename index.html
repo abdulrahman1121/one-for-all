@@ -4,10 +4,25 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Runs before the first paint so dark-mode visitors never see a white flash.
+      // Same rule as src/theme (saved choice first, then the system setting),
+      // duplicated here because React has not loaded yet.
+      (function () {
+        var t = null
+        try { t = localStorage.getItem('theme') } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.theme = t
+      })()
+    </script>
     <title>One for All</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>One for All needs JavaScript turned on to show the list of learning sites.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

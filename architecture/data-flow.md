@@ -8,7 +8,7 @@ Status key: `built` exists in code, `planned` does not exist yet.
 flowchart LR
   JSON["sites.json (built)"] --> VAL["validateSiteData via sites.ts loader (built)"]
   VAL --> APP["React app (scaffold built, UI planned)"]
-  GHA["GitHub Actions workflow (built, not yet run)"] -->|publishes dist| PAGES["GitHub Pages (source set, nothing published yet)"]
+  GHA["GitHub Actions workflow (built, verified)"] -->|publishes dist| PAGES["GitHub Pages (built, live)"]
   PAGES -->|serves app| BROWSER[Visitor's browser]
   BROWSER --> APP
   APP -->|link opens new tab| EXT["External learning sites"]
@@ -77,14 +77,17 @@ erDiagram
 | Bad data in `sites.json` | Validator lists every problem; loader throws at import and tests fail (built); CI blocking deploy is planned | built (validator, loader, tests), planned (CI) |
 | `javascript:` or invalid URL | Validator rejects it before the loader exports data, so no bad `href` is rendered | built |
 | Unknown `/s/:id` | List shows, "site not found" message | planned |
-| Test, lint or build fails in CI | Run stops, `deploy` never starts, old site stays live | built, not yet run |
-| Pages source not set to GitHub Actions | `deploy` job errors, nothing published (source is now set) | built, not yet run |
+| Test, lint or build fails in CI | Run stops, `deploy` never starts, old site stays live | built, verified |
+| Pages source not set to GitHub Actions | `deploy` job errors, nothing published (source is now set) | built, verified |
 | Refresh on a deep link | 404.html fallback boots the app | planned |
 | Wrong base path | Blank page (assets 404); checked in `dist/index.html` | built |
 | Category with no sites | Empty state message | planned |
+| localStorage blocked | Theme falls back to the system setting; toggle still works for the visit | built (bootstrap), planned (toggle) |
+| Open Sans fails to load | System font stack is used, text stays visible (`font-display: swap`) | built |
+| Favicon missing or blocked | Tile shows the monogram only | planned |
 | External site is down | Only that tab fails, this app is unaffected | built |
 
-## 6. Deploy pipeline (built, not yet run)
+## 6. Deploy pipeline (built, verified live)
 
 ```mermaid
 sequenceDiagram
@@ -104,3 +107,18 @@ sequenceDiagram
 ```
 
 The `build` job runs with read-only access on PRs and on main. Only the `deploy` job has `pages: write` and `id-token: write`, and it runs only for a push to `main` after `build` passes. A failed step stops the run, so the previous version stays live. Newer PR runs cancel older ones; main deploys queue.
+
+## 7. Theme (bootstrap built, toggle planned)
+
+```mermaid
+flowchart TD
+  LOAD[Page starts loading] --> BOOT["Inline script in index.html (built)"]
+  BOOT -->|reads| LS[("localStorage 'theme'")]
+  BOOT -->|if empty or blocked| SYS["System setting (prefers-color-scheme)"]
+  BOOT -->|sets| ATTR["html data-theme (built)"]
+  ATTR --> CSS["tokens.css picks light or dark values (built)"]
+  TOGGLE["Toggle button (planned)"] -->|flips| ATTR
+  TOGGLE -->|saves, ignores errors| LS
+```
+
+The inline script runs before the first paint, so dark-mode visitors never see a white flash. It repeats the rule the React code will use (saved choice first, then the system setting); the React side will live in `src/theme` and be unit tested. If storage is blocked, the visit still works, the choice just is not remembered.

@@ -1,0 +1,53 @@
+/* Design tokens: every color, size and radius lives here as a CSS variable.
+   Light values are the default; dark values override them when <html data-theme="dark">.
+   Accent colors are tuned per theme so text on both surfaces stays at 4.5:1 or better. */
+:root {
+  color-scheme: light;
+
+  --font: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --section-y: 88px;
+  --gutter: clamp(20px, 3vw, 64px);
+  --max: 1200px;
+  --header-h: 64px;
+
+  --bg: #ffffff;
+  --panel: #f7f8f8;
+  --text: #002060;
+  --text-muted: #5b6b85;
+  --border: #c9d3e0;
+  --link: #0571b8;
+  --shadow-card: 0 16px 40px #00206014;
+
+  --hero-from: #00194d;
+  --hero-to: #0b4a97;
+  --hero-text: #ffffff;
+  --hero-highlight: #6cc49a;
+
+  /* Category accents. --on-accent is the text color placed on a filled accent. */
+  --accent-blue: #0571b8;
+  --accent-mint: #1b7a55;
+  --accent-spark: #c4006b;
+  --on-accent: #ffffff;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0b1630;
+  --panel: #16213f;
+  --text: #e6edf7;
+  --text-muted: #9aa9bf;
+  --border: #34466b;
+  --link: #7caadb;
+  --shadow-card: 0 16px 40px #00000066;
+
+  --hero-from: #050d24;
+  --hero-to: #0d2a66;
+
+  --accent-blue: #7caadb;
+  --accent-mint: #6cc49a;
+  --accent-spark: #ff7ab8;
+  --on-accent: #0b1630;
+}

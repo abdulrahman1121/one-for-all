@@ -6,22 +6,25 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 - Vite + React + TypeScript, React Router (clean URLs), CSS Modules + CSS variables
 - Data: one file, `src/data/sites.json` (categories + sites), checked by `validateSiteData`
 - Tests: Vitest. Lint: oxlint. Deploy: GitHub Actions to GitHub Pages
-- Design: inspired by upstreamworks.com (navy `#002060`, blue `#0777be`, mint `#6cc49a`, Open Sans, 12px radius, soft blue shadows)
+- Design: inspired by upstreamworks.com (navy, blue, mint, Open Sans, 12px radius, soft blue shadows). Tokens in `src/styles/tokens.css`, light + dark themes, accents `blue`/`mint`/`spark`
 
 ## Repo
-- Remote: `origin` = github.com/abdulrahman1121/one-for-all. `main` is pushed and has 6 commits.
-- Branch: `ci/deploy-pages`. Merge each branch by PR with squash. No `gh` CLI installed.
+- Remote: `origin` = github.com/abdulrahman1121/one-for-all. Site is live at abdulrahman1121.github.io/one-for-all (deployed by Actions).
+- Branch: `feat/design-system`. Merge each branch by PR with **Squash and merge** (PR #1 was merged with a merge commit by mistake). No `gh` CLI installed.
 - Commits need user approval. One-line Conventional Commit subjects, no trailers.
 
 ## Current state
 - Scaffold, data types, `sites.json` (3 sites, 3 draft categories), validator + loader + tests done; 8 tests pass
-- `App.tsx` is an unstyled list grouped by category
-- `.github/workflows/deploy.yml` typed by user, matches tested version, passes YAML validator; Pages source set to GitHub Actions. Not yet run on GitHub.
+- Deploy works: PR run and main run both green, live site verified (same bundle hash as local build)
+- `App.tsx` is still an unstyled list grouped by category
+- On `feat/design-system`: `tokens.css`, `global.css`, self-hosted Open Sans (latin 400/600), inline theme bootstrap in `index.html` (tested), `<noscript>` message
+- Not yet built: header, hero, tiles, favicon, theme toggle, accent wiring, contrast test on real tokens
 
 ## Next steps
-1. Push `ci/deploy-pages`, open PR (expect `build` green, `deploy` skipped), squash merge, confirm live URL
-2. `feat/design-system`, then `feat/card-route`
-3. `feat/card-route` must add the `404.html` copy of `index.html` (deep links on Pages) and a `basename` of `/one-for-all`
+1. User types 3 todos: `src/theme/contrast.ts`, `src/theme/themeStorage.ts`, accent field (types, validator, JSON, tests)
+2. Then: `useTheme` hook + toggle, sticky header, hero, category sections, tiles (monogram + favicon, hidden if it fails to load), contrast test over `tokens.css`
+3. Open favicon source question (direct `/favicon.ico`, third-party service, or optional `icon` field)
+4. `feat/card-route` after this branch; it must add the `404.html` copy of `index.html` (deep links on Pages) and a `basename` of `/one-for-all`
 
 ## Decisions log
 - 2026-12-16 Vite + React: minimal setup, user sees every piece
@@ -39,6 +42,12 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 - 2026-12-17 404.html copy deferred to `feat/card-route`: nothing to test until the router exists
 - 2026-12-17 Concurrency group per ref; cancel older runs only for PRs, queue main deploys
 - 2026-12-17 Skipped `configure-pages`: `base` is already set in `vite.config.ts`
+- 2026-12-17 Design: static navy gradient hero, slim sticky header with category links, self-hosted Open Sans (no third party)
+- 2026-12-17 Tiles: monogram plus favicon; favicon hidden if it fails (user dropped screenshots: they go stale)
+- 2026-12-17 Light/dark with a two-state toggle, saved in localStorage, defaults to system; inline script prevents a white flash
+- 2026-12-17 Category accent is a token name in `sites.json` (`"accent": "blue"`), validated against `ACCENTS`
+- 2026-12-17 Category names kept as drafted; hero text written by Claude, user may edit
+- 2026-12-17 Light blue accent darkened to `#0571b8`: reference `#0777be` is 4.49:1 on the panel, just under AA
 
 ## Progress log
 - 2026-12-16 Scaffolded Vite React TS, vitest, data types and JSON
@@ -47,3 +56,4 @@ Frontend-only hub linking to learning websites, grouped by category on one long 
 - 2026-12-16 User ran `git branch -M main`, so scaffold landed on `main` without a PR
 - 2026-12-17 Started `ci/deploy-pages`; workflow proven in scratch (clean-clone build, YAML validator)
 - 2026-12-17 User typed `deploy.yml` (both todos) and switched Pages source to GitHub Actions
+- 2026-12-17 PR #1 merged, site live; started `feat/design-system`: tokens, font, theme bootstrap built; 3 todos proven in scratch
